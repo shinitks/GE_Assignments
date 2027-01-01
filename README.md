@@ -1,0 +1,1 @@
+# GE Vernova Training Assignments
