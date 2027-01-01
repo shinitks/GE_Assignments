@@ -1,3 +1,4 @@
+
 import java.util.Random;
 
 class Employee {
@@ -7,8 +8,9 @@ class Employee {
     int wagePerHour = 20;
     int fullDayHour = 8;
     int partTimeHour = 8;
+    int workingDays = 20;
 
-    int calculateWage(int attendance) {
+    int calculateDailyWage(int attendance) {
 
         switch (attendance) {
 
@@ -26,6 +28,21 @@ class Employee {
         }
     }
 
+    int calculateMonthlyWage() {
+
+        int totalWage = 0;
+
+        for (int day = 1; day <= workingDays; day++) {
+
+            int attendance = checkAttendance();
+            int dailyWage = calculateDailyWage(attendance);
+
+            totalWage += dailyWage;
+        }
+
+        return totalWage;
+    }
+
     int checkAttendance() {
         return random.nextInt(3);
     }
@@ -37,18 +54,8 @@ public class EmployeeWage {
 
         Employee employee = new Employee();
 
-        int attendance = employee.checkAttendance();
+        int monthlyWage = employee.calculateMonthlyWage();
 
-        int wage = employee.calculateWage(attendance);
-
-        if (attendance == 0) {
-            System.out.println("Employee is Absent");
-        } else if (attendance == 1) {
-            System.out.println("Employee is Present (Full-time)");
-        } else {
-            System.out.println("Employee is Present (Part-time)");
-        }
-
-        System.out.println("Daily Wage: Rs. " + wage);
+        System.out.println("Monthly Wage: Rs. " + monthlyWage);
     }
 }
