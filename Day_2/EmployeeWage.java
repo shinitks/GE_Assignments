@@ -7,47 +7,52 @@ class EmployeeWage {
 
         int wagePerHour = 20;
         int fullDayHour = 8;
-        int partTimeHour = 8;
 
         Random random = new Random();
 
-        int attendance = random.nextInt(3);
+        int maxHours = 100;
+        int maxDays = 20;
 
-        int workingHours = 8;
-        int workingDays = 20;
-        // if (attendance == 0) {
-        //     workingHours = 0;
-        //     System.out.println("Employee is Absent");
-        // } else if (attendance == 1) {
-        //     workingHours = fullDayHour;
-        //     System.out.println("Employee is Full Time");
-        // } else {
-        //     workingHours = partTimeHour;
-        //     System.out.println("Employee is Part Time");
-        // }
-        int employeeType = random.nextInt(3);
+        int workingDays = 0;
+        int workingHours = 0;
+        int totalWage = 0;
+        while (workingDays < maxDays
+                && workingHours < maxHours) {
 
-        // switch (employeeType) {
-        //     case 0:
-        //         System.out.println("Employee is Absent");
-        //         workingHours = 0;
-        //         break;
-        //     case 1:
-        //         System.out.println("Employee is Full Time");
-        //         workingHours = 8;
-        //         break;
-        //     case 2:
-        //         System.out.println("Employee is Part Time");
-        //         workingHours = 8;
-        //         break;
-        // }
-        // int wage = workingHours * wagePerHour;
-        int wage = wagePerHour * workingHours;
+            workingDays++;
 
-        int monthlyWage = wage * workingDays;
+            int attendance = random.nextInt(2);
 
-        System.out.println("Daily Wage: " + wage);
-        System.out.println("Monthly Wage: " + monthlyWage);
+            int workingHour;
+
+            switch (attendance) {
+
+                case 1:
+                    workingHour = fullDayHour;
+                    break;
+
+                case 0:
+                    workingHour = 0;
+                    break;
+
+                default:
+                    workingHour = 0;
+            }
+
+            workingHours += workingHour;
+
+            int dailyWage = workingHour * wagePerHour;
+
+            totalWage += dailyWage;
+
+            System.out.println("Day: " + workingDays);
+            System.out.println("Working Hours: " + workingHour);
+            System.out.println("Daily Wage: Rs. " + dailyWage);
+        }
+
+        System.out.println("\nTotal Working Days: " + workingDays);
+        System.out.println("Total Working Hours: " + workingHours);
+        System.out.println("Total Wage: Rs. " + totalWage);
 
     }
 }
