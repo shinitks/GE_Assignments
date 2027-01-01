@@ -1,8 +1,15 @@
+
 import java.util.Random;
 
 class Employee {
 
     Random random = new Random();
+    int wagePerHour = 20;
+    int fullDayHour=8;
+
+    int calculateWage() {
+        return fullDayHour * wagePerHour;
+    }
 
     void checkAttendance() {
 
@@ -23,5 +30,6 @@ public class EmployeeWage {
         Employee employee = new Employee();
 
         employee.checkAttendance();
+        employee.calculateWage();
     }
 }
