@@ -9,6 +9,8 @@ class Employee {
     int fullDayHour = 8;
     int partTimeHour = 8;
     int workingDays = 20;
+    int maxHours = 100;
+    int maxDays = 20;
 
     int calculateDailyWage(int attendance) {
 
@@ -28,19 +30,49 @@ class Employee {
         }
     }
 
-    int calculateMonthlyWage() {
-
+    void calculateMonthlyWage() {
+        int workingDays = 0;
+        int workingHours = 0;
         int totalWage = 0;
 
-        for (int day = 1; day <= workingDays; day++) {
+        while (workingDays < maxDays && workingHours < maxHours) {
+
+            workingDays++;
 
             int attendance = checkAttendance();
+
+            int workingHour = 0;
+
+            switch (attendance) {
+
+                case 1:
+                    workingHour = fullDayHour;
+                    break;
+
+                case 2:
+                    workingHour = partTimeHour;
+                    break;
+
+                case 0:
+                    workingHour = 0;
+                    break;
+            }
+
+            workingHours += workingHour;
+
             int dailyWage = calculateDailyWage(attendance);
 
             totalWage += dailyWage;
+
+            System.out.println("Day: " + workingDays);
+            System.out.println("Working Hours: " + workingHour);
+            System.out.println("Daily Wage: Rs. " + dailyWage);
         }
 
-        return totalWage;
+        System.out.println("\nTotal Working Days: " + workingDays);
+        System.out.println("Total Working Hours: " + workingHours);
+        System.out.println("Total Wage: Rs. " + totalWage);
+
     }
 
     int checkAttendance() {
@@ -54,8 +86,7 @@ public class EmployeeWage {
 
         Employee employee = new Employee();
 
-        int monthlyWage = employee.calculateMonthlyWage();
+        employee.calculateMonthlyWage();
 
-        System.out.println("Monthly Wage: Rs. " + monthlyWage);
     }
 }
